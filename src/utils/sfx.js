@@ -1,4 +1,4 @@
-export const STORAGE_LAST_KEY = 'neverland_ticket_last_v2';
+export const STORAGE_LAST_KEY = 'neverland_ticket_last_v4';
 export const STORAGE_ENDINGS_KEY = 'neverland_ticket_endings_v2';
 export const STORAGE_SFX_KEY = 'neverland_ticket_sfx_v1';
 

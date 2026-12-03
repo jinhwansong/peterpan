@@ -1,0 +1,60 @@
+.situation-shell .previous-edition {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 4px 0;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.situation-progress progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 14px;
+  border: 0;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--bg-mid);
+  color: var(--gold);
+}
+
+.situation-progress progress::-webkit-progress-bar { background: var(--bg-mid); }
+.situation-progress progress::-webkit-progress-value { background: var(--gold); }
+.situation-progress progress::-moz-progress-bar { background: var(--gold); }
+.situation-shell .scene-copy { min-width: 0; }
+.situation-shell .scene-title { margin-top: 4px; }
+.situation-shell .scene-title:focus, .situation-shell .result-title:focus { outline: none; }
+.situation-shell .scene-desc { color: var(--text-main); line-height: 1.75; }
+.situation-shell .outcome-actions { margin-top: 16px; }
+.situation-shell .btn-primary:disabled { opacity: .45; cursor: default; transform: none; }
+.situation-reply { color: var(--gold-bright); margin-bottom: 0; }
+.situation-log { padding: 18px 22px; }
+.situation-log summary { cursor: pointer; font-weight: 700; }
+.situation-log ol { padding-left: 1.7em; margin-bottom: 0; }
+.situation-log li { padding: 12px 0 12px 4px; border-top: 1px solid var(--card-border-soft); }
+.situation-log li::marker { color: var(--gold); }
+.situation-log p { color: var(--text-muted); margin: 5px 0 0; }
+.situation-copy-status { margin: 0; text-align: center; }
+.situation-copy-status:empty { display: none; }
+.situation-guide { width: min(420px, calc(100% - 32px)); padding: 24px; color: var(--text-main); background: var(--bg-mid); }
+.situation-guide::backdrop { background: rgb(4 7 18 / 78%); }
+.situation-guide form { text-align: right; }
+
+@media (max-width: 540px) {
+  .situation-header .topbar-inner { gap: 4px; padding: 8px 10px; }
+  .situation-header .brand-btn { gap: 4px; padding: 4px 0; font-size: .98rem; white-space: nowrap; }
+  .situation-header .topbar-actions { gap: 4px; }
+  .situation-header .nav-pill-btn { padding: 8px; white-space: nowrap; }
+  .situation-shell { padding-inline: 12px; }
+  .situation-shell .scene-stage { display: block; margin-bottom: 16px; }
+  .situation-shell .scene-art { display: none; }
+  .situation-shell .choice-btn { padding: 10px 12px; gap: 9px; min-height: 48px; }
+  .situation-shell .outcome-actions button { width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .situation-header .brand-star { display: none; }
+  .situation-header .nav-pill-btn { padding-inline: 6px; font-size: .78rem; }
+}

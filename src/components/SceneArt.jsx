@@ -74,6 +74,41 @@ export default function SceneArt({ mood }) {
           <path d="M26 11h12" stroke="#ff8b7b" />
         </svg>
       );
+    case 'party':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M32 10l4.5 11 11.5 1-8.8 7.6 2.6 11.4L32 35l-9.8 6 2.6-11.4L16 22l11.5-1L32 10z"
+            stroke="#f4c96b"
+            fill="rgba(244,201,107,0.16)"
+          />
+          <circle cx="16" cy="48" r="3" fill="#9bb7ff" />
+          <circle cx="49" cy="46" r="3" fill="#6fe0b5" />
+        </svg>
+      );
+    case 'spark':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 16h40v26H26l-10 8v-8h-4V16z" stroke="#ff8b7b" />
+          <path d="M34 22l-7 10h7l-3 8 9-11h-7l1-7z" fill="#f4c96b" stroke="none" />
+        </svg>
+      );
+    case 'family':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 30L32 14l20 16" stroke="#f4c96b" />
+          <path d="M18 28v22h28V28" stroke="#9bb7ff" />
+          <rect x="27" y="36" width="10" height="14" rx="2" stroke="#6fe0b5" />
+        </svg>
+      );
+    case 'compass':
+      return (
+        <svg viewBox="0 0 64 64" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="32" cy="32" r="19" stroke="#6fe0b5" />
+          <polygon points="32,20 37,32 32,44 27,32" fill="rgba(244,201,107,0.28)" stroke="#f4c96b" />
+          <circle cx="32" cy="32" r="2.5" fill="#ffe194" stroke="none" />
+        </svg>
+      );
     default:
       return null;
   }

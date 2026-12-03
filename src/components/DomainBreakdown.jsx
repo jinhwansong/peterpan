@@ -8,12 +8,16 @@ export default function DomainBreakdown({ domainStats }) {
         const meta = DOMAIN_META[key];
         const stat = domainStats[key];
         const statusClass =
-          stat.deferred === 0 ? 'is-handled' : stat.deferred === 2 ? 'is-deferred' : 'is-mixed';
+          stat.deferred === 0
+            ? 'is-handled'
+            : stat.deferred >= 2
+              ? 'is-deferred'
+              : 'is-mixed';
         const statusText =
           stat.deferred === 0
-            ? '두 장면 모두 챙김'
-            : stat.deferred === 2
-              ? '두 장면 모두 미룸'
+            ? `${stat.total}개 모두 챙김`
+            : stat.deferred === stat.total
+              ? `${stat.total}개 모두 미룸`
               : `챙김 ${stat.handled} · 미룸 ${stat.deferred}`;
 
         return (

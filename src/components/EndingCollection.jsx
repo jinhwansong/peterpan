@@ -1,18 +1,18 @@
 import React, { useState } from 'react';
 import { ENDINGS } from '../data/gameData.js';
 
-export default function EndingCollection({ unlockedEndings, currentEndingId = null }) {
+export default function EndingCollection({ unlockedEndings, currentEndingId = null, endings = ENDINGS }) {
   const [selectedId, setSelectedId] = useState(null);
 
   const activePreview =
     selectedId && unlockedEndings.includes(selectedId)
-      ? ENDINGS.find((e) => e.id === selectedId) || null
+      ? endings.find((e) => e.id === selectedId) || null
       : null;
 
   return (
     <div className="collection-wrap">
       <div className="collection-grid">
-        {ENDINGS.map((ending) => {
+        {endings.map((ending) => {
           const unlocked = unlockedEndings.includes(ending.id);
           const isCurrent = currentEndingId === ending.id;
           const isSelected = selectedId === ending.id;
