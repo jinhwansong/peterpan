@@ -16,7 +16,7 @@ import {
   safeSetStorage
 } from './utils/sfx.js';
 import SceneArt from './components/SceneArt.jsx';
-import DomainBreakdown from './components/DomainBreakdown.jsx';
+import PlayReport from './components/PlayReport.jsx';
 import EndingCollection from './components/EndingCollection.jsx';
 import GuideModal from './components/GuideModal.jsx';
 import ReflectionCheck from './components/ReflectionCheck.jsx';
@@ -551,68 +551,7 @@ export default function App({ onHome }) {
 
         {screen === 'result' && finalResult && (
           <section id="screen-result" className="screen" aria-labelledby="result-title">
-            <article className="passport-card glass-card">
-              <div className="passport-top">
-                <span className="passport-stamp">{finalResult.ending.stamp}</span>
-                <div className="result-badge-icon" aria-hidden="true">{finalResult.ending.icon}</div>
-              </div>
-              <div className="passport-headline">
-                <p className="result-subtitle">{finalResult.ending.subtitle}</p>
-                <h2 id="result-title" className="result-title">{finalResult.ending.title}</h2>
-                <p className="result-summary">{finalResult.ending.summary}</p>
-              </div>
-              <div className="ticket-divider" aria-hidden="true" />
-              <div className="result-stats-row result-stats-two">
-                <div className="stat-box stat-mint">
-                  <span className="stat-label">✓ 내가 직접 챙긴 장면</span>
-                  <strong className="stat-num">{finalResult.totalHandled} / {TOTAL}</strong>
-                </div>
-                <div className="stat-box stat-gold">
-                  <span className="stat-label">⏸ 뒤로 미룬 장면</span>
-                  <strong className="stat-num">{finalResult.totalDeferred} / {TOTAL}</strong>
-                </div>
-              </div>
-            </article>
-
-            <section className="insight-card glass-card" aria-labelledby="spotlight-heading">
-              <h3 id="spotlight-heading" className="section-heading">내 플레이에서 드러난 두 장면</h3>
-              <p className="insight-lead spotlight-lead">
-                {finalResult.spotlightScenes[0].sceneSummary} {finalResult.spotlightScenes[1].sceneSummary}
-              </p>
-              <div className="spotlight-grid">
-                {finalResult.spotlightScenes.map((scene) => (
-                  <div key={scene.episodeId} className={`spotlight-item ${scene.deferred ? 'is-deferred' : 'is-handled'}`}>
-                    <div className="spotlight-meta">
-                      <span className="spotlight-role">{scene.role}</span>
-                      <span className="spotlight-ep">{scene.title}</span>
-                    </div>
-                    <p className="spotlight-summary">{scene.sceneSummary}</p>
-                  </div>
-                ))}
-              </div>
-
-              {finalResult.repeatedDeferredDomains.length > 0 && (
-                <div className="repeated-callout">
-                  {finalResult.repeatedDeferredDomains.map((dom) => (
-                    <div key={dom.key} className="repeated-domain-item">
-                      <strong>
-                        특히 &apos;{dom.label}&apos; 영역에서는 {dom.totalCount}장면 중 {dom.deferredCount}장면에서
-                        미루는 선택이 나왔어요.
-                      </strong>
-                      <p>{dom.scenes.map((s) => `${s.title}(“${s.sceneSummary}”)`).join(' · ')}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </section>
-
-            <section className="analysis-card glass-card" aria-labelledby="analysis-heading">
-              <h3 id="analysis-heading" className="section-heading">4가지 일상 영역별 선택 기록</h3>
-              <p className="section-sub">
-                말투·취미·도움 요청 여부가 아니라, 각 장면에서 하기로 한 일을 어떻게 처리했는지 기준으로 정리했어요.
-              </p>
-              <DomainBreakdown domainStats={finalResult.domainStats} />
-            </section>
+            <PlayReport result={finalResult} />
 
             <section className="collection-card glass-card" aria-labelledby="result-collection-heading">
               <div className="collection-header">

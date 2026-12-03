@@ -7,22 +7,17 @@
   text-underline-offset: 4px;
 }
 
-.situation-progress progress {
-  appearance: none;
-  display: block;
-  width: 100%;
-  height: 5px;
-  margin-top: 14px;
-  border: 0;
-  overflow: hidden;
-  border-radius: 5px;
-  background: var(--bg-mid);
-  color: var(--gold);
+.situation-shell .situation-route { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 5px; }
+.situation-route .route-dot { width: 22px; height: 22px; font-size: .7rem; }
+.situation-route .is-personal .route-dot,
+.scene-personal .scene-pill { color: var(--sky); background: var(--sky-soft); }
+.situation-counts { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--text-muted); font-size: .85rem; }
+.situation-counts b { color: var(--text-main); }
+.situation-shell .report-personal { margin: 14px 0 0; }
+@media (max-width: 660px) {
+  .situation-shell .situation-route { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px 2px; }
+  .situation-route::before { display: none; }
 }
-
-.situation-progress progress::-webkit-progress-bar { background: var(--bg-mid); }
-.situation-progress progress::-webkit-progress-value { background: var(--gold); }
-.situation-progress progress::-moz-progress-bar { background: var(--gold); }
 .situation-shell .scene-copy { min-width: 0; }
 .situation-shell .scene-title { margin-top: 4px; }
 .situation-shell .scene-title:focus, .situation-shell .result-title:focus { outline: none; }

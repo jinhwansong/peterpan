@@ -1154,17 +1154,12 @@ function buildSpotlightScenes(sceneRecords, domainStats, totalHandled, totalDefe
 }
 
 export function computePlayResult(answers) {
-  const domainStats = {};
-  DOMAIN_KEYS.forEach((k) => {
-    domainStats[k] = { handled: 0, deferred: 0, total: 0, scenes: [] };
-  });
-
   const sceneRecords = EPISODES.map((ep, idx) => {
     const rawAnswer = answers[idx];
     const resolved = resolveEpisodeAnswer(ep, rawAnswer !== null && rawAnswer !== undefined ? rawAnswer : 0);
     const chosen = resolved.finalNode || ep.choices[0];
 
-    const record = {
+    return {
       episodeId: ep.id,
       title: ep.title,
       tag: ep.tag,
@@ -1173,32 +1168,37 @@ export function computePlayResult(answers) {
       choiceText: chosen.text,
       sceneSummary: chosen.sceneSummary
     };
-
-    domainStats[ep.domain].total += 1;
-    if (record.deferred) {
-      domainStats[ep.domain].deferred += 1;
-    } else {
-      domainStats[ep.domain].handled += 1;
-    }
-    domainStats[ep.domain].scenes.push(record);
-
-    return record;
   });
+  return summarizePlay(answers, sceneRecords, ENDINGS);
+}
 
-  const totalDeferred = sceneRecords.filter((s) => s.deferred).length;
-  const totalHandled = EPISODES.length - totalDeferred;
+export function summarizePlay(answers, sceneRecords, endings) {
+  const domainStats = Object.fromEntries(DOMAIN_KEYS.map((key) =>
+    [key, { handled: 0, deferred: 0, personal: 0, total: 0, scenes: [] }]
+  ));
+  for (const scene of sceneRecords) {
+    const domain = domainStats[scene.domain];
+    const status = scene.status ?? (scene.deferred ? 'deferred' : 'handled');
+    domain[status]++;
+    domain.total++;
+    domain.scenes.push(scene);
+  }
+  const actions = sceneRecords.filter((scene) => scene.status !== 'personal');
+  const totalPersonal = sceneRecords.length - actions.length;
+  const totalDeferred = actions.filter((scene) => scene.deferred).length;
+  const totalHandled = actions.length - totalDeferred;
 
   let ending;
   if (totalDeferred === 0) {
-    ending = ENDINGS[0];
+    ending = endings[0];
   } else if (totalDeferred >= 7) {
-    ending = ENDINGS[4];
+    ending = endings[4];
   } else if (domainStats.conversation.deferred >= 2) {
-    ending = ENDINGS[2];
+    ending = endings[2];
   } else if (totalDeferred <= 2) {
-    ending = ENDINGS[1];
+    ending = endings[1];
   } else {
-    ending = ENDINGS[3];
+    ending = endings[3];
   }
 
   const repeatedDeferredDomains = DOMAIN_KEYS.filter((k) => domainStats[k].deferred >= 2).map((k) => ({
@@ -1209,13 +1209,14 @@ export function computePlayResult(answers) {
     scenes: domainStats[k].scenes.filter((s) => s.deferred)
   }));
 
-  const spotlightScenes = buildSpotlightScenes(sceneRecords, domainStats, totalHandled, totalDeferred);
+  const spotlightScenes = buildSpotlightScenes(actions, domainStats, totalHandled, totalDeferred);
 
   return {
     answers: answers.slice(),
     ending,
     totalHandled,
     totalDeferred,
+    totalPersonal,
     domainStats,
     sceneRecords,
     spotlightScenes,
@@ -1225,10 +1226,12 @@ export function computePlayResult(answers) {
 }
 
 export function buildShareText(result) {
+  const total = result.sceneRecords.length;
   const lines = [
-    '[✦ 네버랜드행 티켓 — 12개 단톡방 에피소드 리포트]',
+    `[✦ 네버랜드행 티켓 — ${total}개 일상 장면 리포트]`,
     `플레이 스타일: ${result.ending.icon} ${result.ending.title} (${result.ending.subtitle})`,
-    `• 챙긴 장면: ${result.totalHandled}개 / 미룬 장면: ${result.totalDeferred}개 (총 ${EPISODES.length}장면)`,
+    `• 챙긴 장면: ${result.totalHandled}개 / 미룬 장면: ${result.totalDeferred}개`,
+    ...(result.totalPersonal ? [`• 취향과 표현: ${result.totalPersonal}개`] : []),
     '',
     '[내 선택의 두 장면]',
     `- ${result.spotlightScenes[0].sceneSummary}`,
@@ -1248,11 +1251,12 @@ export function buildShareText(result) {
   lines.push('[영역별 선택 기록]');
   DOMAIN_KEYS.forEach((k) => {
     const stat = result.domainStats[k];
-    lines.push(`- ${DOMAIN_META[k].label}: 챙김 ${stat.handled}/${stat.total} · 미룸 ${stat.deferred}/${stat.total}`);
+    const personal = stat.personal ? ` · 취향과 표현 ${stat.personal}` : '';
+    lines.push(`- ${DOMAIN_META[k].label}: 챙김 ${stat.handled} · 미룸 ${stat.deferred}${personal}`);
   });
 
   lines.push('');
-  lines.push('※ 고전 20문항 요소를 12개 일상 선택으로 풀어낸 시뮬레이터이며 의학적 진단이 아닙니다.');
+  lines.push('※ 일상에서의 선택을 돌아보는 상황극입니다. 의학적 진단을 제공하지 않습니다.');
 
   return lines.join('\n');
 }
