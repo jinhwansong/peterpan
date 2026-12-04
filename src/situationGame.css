@@ -1,3 +1,6 @@
+.situation-shell #screen-title { animation: none; }
+.no-script-notice { padding: 10px 16px; text-align: center; color: #f5f2ea; background: #151c31; }
+.no-script-notice a { color: var(--gold-bright); }
 .situation-shell .previous-edition {
   display: inline-block;
   margin-top: 20px;
