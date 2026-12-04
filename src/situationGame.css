@@ -31,6 +31,7 @@
 .situation-log li { padding: 12px 0 12px 4px; border-top: 1px solid var(--card-border-soft); }
 .situation-log li::marker { color: var(--gold); }
 .situation-log p { color: var(--text-muted); margin: 5px 0 0; }
+.test-guide-link { display: inline-block; margin-top: 12px; color: var(--gold-bright); text-underline-offset: 4px; }
 .situation-copy-status { margin: 0; text-align: center; }
 .situation-copy-status:empty { display: none; }
 .situation-guide { width: min(420px, calc(100% - 32px)); padding: 24px; color: var(--text-main); background: var(--bg-mid); }

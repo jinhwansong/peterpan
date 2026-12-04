@@ -3,8 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>네버랜드행 티켓 — 일상 선택 시뮬레이터</title>
-  <meta name="description" content="거꾸로 산 기차표부터 꺼져 버린 게임 화면까지. 20개의 일상 상황에서 다섯 가지 말과 행동 중 하나를 골라 나만의 네버랜드행 티켓을 완성하세요." />
+  <title>피터팬 증후군 테스트 | 20문항 상황형 게임 · 네버랜드행 티켓</title>
+  <meta name="description" content="피터팬 증후군을 소재로 한 무료 20문항 테스트. 거꾸로 예매한 기차표부터 친구와의 약속까지, 다섯 가지 답 중 내 행동을 고르고 항해 캐릭터와 네 영역의 선택 기록을 확인해 보세요." />
+  <link rel="canonical" href="https://peterpan-kappa.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="네버랜드행 티켓" />
+  <meta property="og:title" content="피터팬 증후군 테스트 · 네버랜드행 티켓" />
+  <meta property="og:description" content="서울역에서 열어 본 기차표가 부산 출발이라면? 일상 속 20문항으로 만나는 나의 항해 캐릭터." />
+  <meta property="og:url" content="https://peterpan-kappa.vercel.app/" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite", "@id": "https://peterpan-kappa.vercel.app/#site",
+          "url": "https://peterpan-kappa.vercel.app/", "name": "네버랜드행 티켓", "inLanguage": "ko"
+        },
+        {
+          "@type": "WebPage", "@id": "https://peterpan-kappa.vercel.app/#page",
+          "url": "https://peterpan-kappa.vercel.app/", "name": "피터팬 증후군 테스트 · 네버랜드행 티켓",
+          "inLanguage": "ko", "isPartOf": {"@id": "https://peterpan-kappa.vercel.app/#site"},
+          "mainEntity": {
+            "@type": "Game", "name": "네버랜드행 티켓", "inLanguage": "ko", "isAccessibleForFree": true,
+            "description": "일상 속 20개 상황에서 다섯 가지 행동 중 하나를 선택하고 항해 캐릭터와 선택 기록을 확인하는 게임."
+          }
+        }
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
@@ -12,6 +39,7 @@
 </head>
 <body>
   <div id="root"></div>
+  <noscript>게임을 시작하려면 자바스크립트를 켜주세요. <a href="/guide/">문항 예시와 결과 해설 읽기</a></noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

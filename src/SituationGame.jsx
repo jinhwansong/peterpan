@@ -56,8 +56,8 @@ export default function SituationGame() {
   const [screen, setScreen] = useState('home');
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState(() => Array(total).fill(null));
-  const [archive, setArchive] = useState(readArchive);
-  const [sound, setSound] = useState(() => safeGetStorage(STORAGE_SFX_KEY) !== 'off');
+  const [archive, setArchive] = useState({ last: null, unlocked: [] });
+  const [sound, setSound] = useState(true);
   const [copyStatus, setCopyStatus] = useState('');
   const [reflectionChoice, setReflectionChoice] = useState(null);
   const heading = useRef(null);
@@ -69,6 +69,11 @@ export default function SituationGame() {
   const chosen = current.choices[selected];
   const result = screen === 'result' ? computeSituationResult(answers) : null;
   const progress = answers.map((answer, position) => episodes[position].choices[answer]?.status);
+
+  useEffect(() => {
+    setArchive(readArchive());
+    setSound(safeGetStorage(STORAGE_SFX_KEY) !== 'off');
+  }, []);
 
   useEffect(() => {
     if (screen === 'legacy') return;
@@ -168,8 +173,8 @@ export default function SituationGame() {
             <div className="hero-card glass-card">
               <div className="ticket-strip"><span>일상 출발</span><span>네버랜드 도착</span></div>
               <div className="ticket-divider" aria-hidden="true" />
-              <h1 id="title-heading" className="hero-title">부담스러운 순간이 오면,<br />나는 <span className="gold-accent">어떤 선택</span>을 할까?</h1>
-              <p className="hero-desc">서울역에서 열어 본 기차표가 부산 출발이라면? 피터팬 체크리스트에서 가져온 20개 일상 장면을 플레이하고, 내가 고른 답이 어떤 항해 캐릭터와 이어지는지 살펴보세요.</p>
+              <h1 id="title-heading" className="hero-title">피터팬 증후군 테스트</h1>
+              <p className="hero-desc">서울역에서 열어 본 기차표가 부산 출발이라면, 친구에게 뭐라고 할까요? 네버랜드행 티켓은 일상 속 20개 장면에서 다섯 가지 답 중 하나를 고르는 무료 상황형 게임이에요. 완주하면 항해 캐릭터와 내가 고른 두 장면을 함께 볼 수 있어요.</p>
               <div className="hero-cta-row">
                 <button id="btn-start" className="btn-primary" type="button" onClick={startGame}>20문항 시작하기 →</button>
                 {archive.last && <button id="btn-last-result" className="btn-secondary" type="button" onClick={() => {
@@ -185,6 +190,11 @@ export default function SituationGame() {
             <section className="collection-card glass-card" aria-labelledby="home-collection">
               <div className="collection-header"><h2 id="home-collection" className="collection-title">엔딩 도감</h2></div>
               <EndingCollection endings={situationEndings} unlockedEndings={archive.unlocked} />
+            </section>
+            <section className="glass-card situation-log" aria-labelledby="test-about">
+              <h2 className="section-heading" id="test-about">테스트 결과는 어떻게 읽나요?</h2>
+              <p>맡은 일과 기한, 도움 요청과 역할 분담, 불편한 대화와 감정, 일정·경계와 수습을 어떻게 대했는지 돌아봐요. 음악을 반복해서 듣는 취향이나 가족과의 거리에는 회피 점수를 매기지 않아요.</p>
+              <a className="test-guide-link" href="/guide/">피터팬 증후군의 뜻과 실제 문항 예시 보기 →</a>
             </section>
           </section>
         )}
